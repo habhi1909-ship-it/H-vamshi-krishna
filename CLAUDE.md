@@ -47,7 +47,7 @@ Every tunable in the scene (lights, camera, depth-of-field, Bloom, character pos
 - **List**: `src/data/works.ts` — section / work titles, meta, tags, external links, and cover mapping (`SECTION_COVERS`). Pure data; `Works.tsx` only renders it.
 - **Detail**: one `src/content/works/<slug>.md` per work (frontmatter + markdown, spec in `src/data/workDocs.ts`), linked via the `slug` on each item in works.ts.
   - **This repo ships without concrete work details**: `content/works/` has only an `example.md` template (its slug matches no work, so it never renders); opening a detail falls back to a **shared placeholder** (intro text + image/video placeholder + empty jump button, copy in `works.ts`'s `detailPlaceholder / phImageLabel / phButtonLabel`). Drop in a `<slug>.md` following `example.md` to render a full detail.
-- **Media**: put images / videos in `public/works/<slug>/` and reference them from the md with `/works/...` absolute paths. `public/works/` is gitignored by default (only the 4 section `covers/` are kept), see `.gitignore`.
+- **Media**: put images / videos in `public/works/<slug>/` and reference them from the md with `/works/...` absolute paths. `public/works/` is gitignored by default (except `covers/`, for section covers registered in `SECTION_COVERS`), see `.gitignore`.
 
 ## Rendering pipeline notes
 

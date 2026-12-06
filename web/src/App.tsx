@@ -5,8 +5,9 @@ import * as THREE from 'three'
 import Scene from './scene/Scene'
 import NoiseOverlay from './ui/NoiseOverlay'
 import Resume from './ui/Resume'
-import Works from './ui/Works'
 import LoadingScreen from './ui/LoadingScreen'
+import JourneySection from './ui/JourneySection'
+import WorldSection from './ui/WorldSection'
 import { useStore } from './store'
 
 function Backdrop() {
@@ -24,15 +25,15 @@ type Lang = 'en' | 'zh'
 
 const COPY = {
   en: {
-    title: 'About Sen',
+    title: 'About Vamshi',
     paragraphs: [
-      "I'm Sen — a creative technologist living where code meets art. I spend my days around coding, creativity, playful interaction & design, and CG work. I love studying and combining skills across different fields — to create, and to explore more possibilities.",
+      "A multidisciplinary designer exploring the intersection of culture, emotion, and aesthetics to create visual systems that resonate. To me, design is more than just aesthetics; it's a tool to tell stories, navigate identities, and find the perfect balance between enduring values and constant change.",
     ],
   },
   zh: {
-    title: 'About Sen',
+    title: 'About Vamshi',
     paragraphs: [
-      '我是 Sen——一个游走在代码与艺术之间的创意技术人。我常年和 Coding、创意、有趣的交互 & 设计、CG 创作等打交道，喜欢研究并组合不同领域的技能，来创造并探索更多可能性。',
+      "A multidisciplinary designer exploring the intersection of culture, emotion, and aesthetics to create visual systems that resonate. To me, design is more than just aesthetics; it's a tool to tell stories, navigate identities, and find the perfect balance between enduring values and constant change.",
     ],
   },
 }
@@ -92,20 +93,8 @@ function LangToggle({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('zh')
+  const [lang, setLang] = useState<Lang>('en')
   const { scrollY } = useScroll()
-  // 作品区蒙层：以作品区顶部从视口底进入到视口中部的进度，驱动 3D 渐暗 + 模糊
-  const worksRef = useRef(null)
-  const { scrollYProgress: worksProgress } = useScroll({
-    target: worksRef,
-    offset: ['start end', 'start center'],
-  })
-  const fogBg = useTransform(
-    worksProgress,
-    [0, 1],
-    ['rgba(8, 11, 18, 0)', 'rgba(8, 11, 18, 0.41)'] // 压暗减半（原 0.82）
-  )
-  const fogBlur = useTransform(worksProgress, [0, 1], ['blur(0px)', 'blur(10px)'])
   // 滚动渐暗：离开首屏后压暗 3D 场景，保证履历文字可读
   const scrimOpacity = useTransform(scrollY, [0, 520], [0, 0.4])
   // 首屏滚动提示随之淡出
@@ -142,13 +131,6 @@ export default function App() {
       {/* 滚动渐暗蒙层 */}
       <motion.div className="scrim" style={{ opacity: scrimOpacity }} aria-hidden="true" />
 
-      {/* 作品区固定蒙层：仅压暗（减半），模糊先注释掉 */}
-      <motion.div
-        className="stage-fog"
-        style={{ background: fogBg /* , backdropFilter: fogBlur, WebkitBackdropFilter: fogBlur */ }}
-        aria-hidden="true"
-      />
-
       {/* 固定磨砂右轨（进入履历区淡入） */}
       <motion.div className="glass-rail" style={{ opacity: railOpacity }} aria-hidden="true" />
 
@@ -159,7 +141,7 @@ export default function App() {
         aria-hidden="true"
       /> */}
 
-      {/* 中英切换暂时隐藏，默认中文 */}
+      {/* 中英切换暂时隐藏，默认英文 (language toggle hidden; English is the default) */}
       {/* <LangToggle lang={lang} onToggle={() => setLang((l) => (l === 'en' ? 'zh' : 'en'))} /> */}
 
       {/* 首屏装饰：发丝内框 + 四角定位标 + 角标元数据（随滚动淡出） */}
@@ -170,12 +152,12 @@ export default function App() {
         <span className="hero-mark bl">+</span>
         <span className="hero-mark br">+</span>
         <div className="hero-meta hm-tl">
-          <span className="hm-name">Sen Zheng 郑越升</span>
-          <span>Creative Technologist</span>
+          <span className="hm-name">Vamshi Krishna</span>
+          <span>Multidisciplinary Designer</span>
         </div>
         <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">Code · Art · Play</div>
-        <div className="hero-meta hm-right">Based in Shenzhen</div>
+        <div className="hero-meta hm-bl">Culture · Emotion · Aesthetics</div>
+        <div className="hero-meta hm-right">BIT Mesra</div>
       </motion.div>
 
       {/* 全屏胶片噪点蒙层（multiply 混合） */}
@@ -185,7 +167,13 @@ export default function App() {
       <main className="content">
         <Hero lang={lang} cueOpacity={cueOpacity} />
         <Resume lang={lang} />
-        <Works lang={lang} innerRef={worksRef} />
+        {/* Works section removed. This empty block is the scroll room that plays the model's turn-back
+            (the glb frames after the résumé); Scene.tsx reads it via [data-turn-space]. New sections go after it. */}
+        <section data-turn-space aria-hidden="true" style={{ position: 'relative', height: 'calc(100vh + 100vw)' }} />
+        {/* Part 2: the ride to the portal (own pinned Canvas; Part 1 untouched) */}
+        <JourneySection />
+        {/* The world after the portal: the sky road past the builds (layout from worldLayout.json) */}
+        <WorldSection />
       </main>
     </>
   )

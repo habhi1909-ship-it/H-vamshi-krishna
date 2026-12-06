@@ -11,3 +11,6 @@ deploy/
 # Blender 自动备份
 *.blend1
 *.blend2
+
+# Cloned third-party glb build tools (not part of this repo)
+tools/

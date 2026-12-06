@@ -87,8 +87,8 @@ function Lights() {
         rotationX={0}
         rotationY={0}
         rotationZ={0}
-        asBackground={false}
-        bgIntensity={0.4}
+        asBackground={true}
+        bgIntensity={0.9}
         bgBlur={0}
       />
       <hemisphereLight args={[c.hemiSky, c.hemiGround, c.hemiIntensity]} />
@@ -143,6 +143,12 @@ function Man2({
     smooth: 0.44,
     crossEye: 45,
     crossRadius: 0.25,
+    // Hard limits on the final turn (degrees): past these the unpainted side of the eyeball shows
+    limitYaw: 22,
+    limitPitch: 12,
+    // Eyeball rim shading: angle from the eye's front (degrees) where the painted eye fades to black
+    rimStart: 48,
+    rimEnd: 58,
   }
 
   const get = useThree((s) => s.get)
@@ -170,15 +176,45 @@ function Man2({
         // 平滑着色：重算平滑顶点法线 + 关闭 flatShading
         if (o.isMesh) {
           o.geometry.computeVertexNormals()
-          const mats = Array.isArray(o.material) ? o.material : [o.material]
-          mats.forEach((m: any) => {
-            m.flatShading = false
-            m.needsUpdate = true
+          // Darken the eyeball's sides (only the front carries the painted eye) so turning shows black, not skin/white.
+          // Eye front = local +Z (glTF forward, toward the hero camera); the mesh is centred on the eye's origin.
+          const pos = o.geometry.attributes.position
+          const col = new Float32Array(pos.count * 3)
+          const c0 = Math.cos(THREE.MathUtils.degToRad(eye.rimEnd))
+          const c1 = Math.cos(THREE.MathUtils.degToRad(eye.rimStart))
+          const v = new THREE.Vector3()
+          for (let i = 0; i < pos.count; i++) {
+            v.fromBufferAttribute(pos, i).normalize()
+            const k = THREE.MathUtils.smoothstep(v.z, c0, c1)
+            col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = k
+          }
+          o.geometry.setAttribute('color', new THREE.BufferAttribute(col, 3))
+          // Clone: the eye shares the face's material, which must not pick up vertex colours
+          const mats = (Array.isArray(o.material) ? o.material : [o.material]).map((m: any) => {
+            const mm = m.clone()
+            mm.flatShading = false
+            mm.vertexColors = true
+            mm.needsUpdate = true
+            return mm
           })
+          o.material = Array.isArray(o.material) ? mats : mats[0]
         }
         eyes.push({ obj: o, base: o.quaternion.clone(), x: o.position.x })
       }
     })
+    // Eyes cut out of the face are top-level siblings of it, so the face's own animation (the head
+    // turn before Works) leaves them behind. Re-parent them under the face, keeping their world pose.
+    const face: any = clone.getObjectByName('face') || startPoint?.parent || null
+    if (face) {
+      clone.updateMatrixWorld(true)
+      for (const e of eyes) {
+        if (e.obj.parent !== face && e.obj !== face) {
+          face.attach(e.obj)
+          e.base = e.obj.quaternion.clone()
+          e.x = e.obj.position.x
+        }
+      }
+    }
     // 按本地 x 定左右：最左眼 sx=-1、最右眼 sx=+1，用于斗鸡眼内转方向
     if (eyes.length > 1) {
       const xs = eyes.map((e) => e.x)
@@ -236,7 +272,13 @@ function Man2({
   useEffect(() => {
     if (!animations || animations.length === 0) return
     mixer.stopAllAction()
-    actions.current = animations.map((clip) => {
+    // Drop tracks on the eyes: Blender copied the face's head-turn onto them when they were cut out.
+    // They now ride on the face as children, and their own rotation belongs to the cursor-follow.
+    const isEyeTrack = (t: any) => /eye/i.test(t.name.split('.')[0])
+    const clips = animations
+      .map((c) => (c.tracks.some(isEyeTrack) ? new THREE.AnimationClip(c.name, c.duration, c.tracks.filter((t) => !isEyeTrack(t))) : c))
+      .filter((c) => c.tracks.length > 0)
+    actions.current = clips.map((clip) => {
       const a = mixer.clipAction(clip)
       a.play()
       a.paused = true
@@ -297,7 +339,7 @@ function Man2({
     const a = 1 - Math.pow(cam.damping, dt)
 
     // 1) 由履历锚点（文档坐标）算连续索引 s：
-    //    顶部 s≈-1，sysu 居中 s=0，hotsar=1 … zooop=4
+    //    顶部 s≈-1，第 1 条履历居中 s=0，第 2 条=1 … 第 5 条=4
     if (!anchorEls.current) {
       anchorEls.current = POINTS.map((n) => document.querySelector(`[data-point="${n}"]`))
     }
@@ -337,7 +379,7 @@ function Man2({
     //    履历区 0–RESUME_FRAMES（节点 i→(i+1)·50）；作品区 = 入场（屏幕滑入）+ 首板块横移，直到末帧
     let frameTarget = THREE.MathUtils.clamp((sTarget + 1) * FRAMES_PER_NODE, 0, RESUME_FRAMES)
     let inWorks = false
-    if (!galleryEl.current) galleryEl.current = document.querySelector('.wk-gallery')
+    if (!galleryEl.current) galleryEl.current = document.querySelector('[data-turn-space], .wk-gallery')
     if (galleryEl.current) {
       const ih = window.innerHeight
       const rectTop = galleryEl.current.getBoundingClientRect().top
@@ -483,8 +525,10 @@ function Man2({
     const convRad = THREE.MathUtils.degToRad(eye.crossEye) * convWeight
 
     for (const e of eyes) {
-      const yaw = yawBase - e.sx * convRad
-      tmpEuler.current.set(pitch, yaw, 0)
+      const lim = THREE.MathUtils.degToRad(eye.limitYaw)
+      const yaw = THREE.MathUtils.clamp(yawBase - e.sx * convRad, -lim, lim)
+      const limP = THREE.MathUtils.degToRad(eye.limitPitch)
+      tmpEuler.current.set(THREE.MathUtils.clamp(pitch, -limP, limP), yaw, 0)
       tmpQuat.current.setFromEuler(tmpEuler.current)
       desiredQuat.current.copy(tmpQuat.current).multiply(e.base)
       e.obj.quaternion.slerp(desiredQuat.current, eye.smooth)
@@ -580,8 +624,6 @@ export default function Scene() {
   const dofRangeRef = useRef(0.15)
   return (
     <>
-      <GradientBackground />
-
       <Suspense fallback={null}>
         <Lights />
         <Man2 focusRef={focusRef} frameRef={frameRef} dofBokehRef={dofBokehRef} dofRangeRef={dofRangeRef} />

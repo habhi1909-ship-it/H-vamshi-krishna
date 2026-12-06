@@ -1,0 +1,408 @@
+{
+  "version": 2,
+  "roadLength": 420,
+  "pieces": [
+    {
+      "id": "timber",
+      "label": "Breathing Courtyard Clubhouse",
+      "url": "models/world/timber.glb",
+      "position": [
+        -52.71,
+        -2.13,
+        -8.73
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.5,
+      "colors": {
+        "mode": "white",
+        "seed": 0
+      },
+      "detail": {
+        "title": "Breathing Courtyard Clubhouse",
+        "subtitle": "Clubhouse · A living landscape, not a closed building",
+        "description": "Built around four elements — air, shade, water and green — the clubhouse opens into courtyards instead of closing into one block. The form develops from site to blocks, courtyards, connections and roof form.\n\nWind corridors carry natural airflow between the buildings, double-height courtyards let hot air rise and escape, and deep verandahs, jaali walls and sloped roofs cut heat gain. Openings and verandahs dissolve the line between inside and out.\n\nThe site moves from public to private: entry and social at the front, the active core in the middle, relaxation and nature at the back — with courts for basketball and badminton, a jogging track, playing rooms and a lawn with a fountain.",
+        "items": [
+          {
+            "kind": "image",
+            "url": "projects/timber/01.jpg",
+            "caption": "Courtyard view, concept and site plan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rings",
+      "label": "Project Kosra",
+      "url": "models/world/rings.glb",
+      "position": [
+        75.07,
+        -0.22,
+        -129.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.5,
+      "colors": {
+        "mode": "white",
+        "seed": 3
+      },
+      "detail": {
+        "title": "Project Kosra",
+        "subtitle": "Clubhouse · Pundag, Ranchi, Jharkhand · Architectural Design-4, BIT Mesra",
+        "description": "Jharkhand as a living terrain. The building embodies the state’s sacred groves, rocky plateaus, tribal settlements and seasonal rivers — spaces emerge like landforms, and the map of Jharkhand is morphed into an organic plan.\n\nThree circles zone the 1.14-hectare site: social and gathering at the centre, wellness and fitness to the right, dining and banquet to the left. Each space borrows from a place — the lobby from Ranchi’s waterfalls, the hall from tribal dance grounds, the gym from rock caves, the pool from rainwater reservoirs, the library from Sohrai and Khovar art.\n\nExposed laterite, rammed earth, terracotta jalis, bamboo and Kota stone; staggered massing for airflow, a central Sarna garden, swales and rainwater pits, curved façades with roof gardens.",
+        "items": [
+          {
+            "kind": "image",
+            "url": "projects/rings/01.jpg",
+            "caption": "Bird’s-eye view and concept"
+          },
+          {
+            "kind": "image",
+            "url": "projects/rings/02.jpg",
+            "caption": "Master plan and floor plans"
+          },
+          {
+            "kind": "image",
+            "url": "projects/rings/03.jpg",
+            "caption": "Elevations and sections"
+          }
+        ]
+      }
+    },
+    {
+      "id": "microliving",
+      "label": "Mugenjo · Microliving",
+      "url": "models/world/microliving.glb",
+      "position": [
+        -31.85,
+        -0.09,
+        -36.94
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": 1,
+      "colors": {
+        "mode": "white",
+        "seed": 6
+      },
+      "detail": {
+        "title": "Mugenjo — Living Folds",
+        "subtitle": "Adaptive urban microliving · Yoyogi, Tokyo · Architectural Design-7, BIT Mesra",
+        "description": "Arranging people, folding space, interlocking life. On a rare 1,653 m² parcel beside Yoyogi Station, Mugenjo rethinks Tokyo’s standard 23 m² 1K apartment for a fluid generation of students, remote workers and freelancers.\n\nThree Japanese crafts shape it: Ikebana for how life is arranged inside a unit (residents are the flowers, the dwelling is the vessel), Origami for how a unit folds between sleeping, working, eating and relaxing through the day, and Kigumi for how timber units interlock into a seismic, repairable whole. 25 reconfigurable units keep over 80% of the ground open as a shared civic refuge.\n\nHinan-Fusuma — the wall that leaves home: each unit’s sliding partitions are 910 × 2,100 mm sugi-framed panels. After an earthquake residents lift them out and join them, tool-free, into family booths at the ward shelter — 150 panels make 25 private rooms, then return home.\n\nWith G Abhishiktha and Pothuraju Vennela.",
+        "items": [
+          {
+            "kind": "image",
+            "url": "projects/microliving/01.jpg",
+            "caption": "Presentation board"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/02.jpg",
+            "caption": "Site study — Yoyogi, Tokyo"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/03.jpg",
+            "caption": "Concept — Ikebana, Origami, Kigumi"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/04.jpg",
+            "caption": "Renders"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/05.jpg",
+            "caption": "Unit layouts — day and night"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/06.jpg",
+            "caption": "Site plan"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/07.jpg",
+            "caption": "Ground floor plan"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/08.jpg",
+            "caption": "First floor plan"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/09.jpg",
+            "caption": "Second floor plan"
+          },
+          {
+            "kind": "image",
+            "url": "projects/microliving/10.jpg",
+            "caption": "Elevations and section AA’"
+          }
+        ]
+      }
+    },
+    {
+      "id": "housing",
+      "label": "Pancha Mahabhuta",
+      "url": "models/world/housing.glb",
+      "position": [
+        130,
+        -6,
+        -250
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "colors": {
+        "mode": "white",
+        "seed": 9
+      },
+      "detail": {
+        "title": "Pancha Mahabhuta",
+        "subtitle": "Group housing · Pundag, Ranchi · Semester VII, BIT Mesra",
+        "description": "Five elements, five communities, one universe. Group housing for 530 families in 7 towers on a 6.44-acre (26,060 m²) plot on the Argora–Pundag corridor, FAR 2.65, ground coverage 27.8%.\n\nThe land falls 17 m from the 30 m road to a natural drainage low, so the scheme works with the slope, the sun and the monsoon: stepped blocks on the contours, long faces to the north and south, rainwater led to a recharge pond.\n\nEach income group is an element — Akash (EWS + LIG), Jal (L-MIG), Agni and Vayu (U-MIG), Prithvi (HIG) — and every one gets the same sky, the same soil and the same standards. Every element is essential; none is greater than another.",
+        "items": [
+          {
+            "kind": "image",
+            "url": "projects/housing/01.jpg",
+            "caption": "Intro and site study"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/02.jpg",
+            "caption": "Site plan"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/03.jpg",
+            "caption": "Renders"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/04.jpg",
+            "caption": "HIG block — Prithvi"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/05.jpg",
+            "caption": "LIG block — Akash"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/06.jpg",
+            "caption": "L-MIG block — Jal"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/07.jpg",
+            "caption": "U-MIG block — Agni · Vayu"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/08.jpg",
+            "caption": "LIG floor plans"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/09.jpg",
+            "caption": "LIG section"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/10.jpg",
+            "caption": "L-MIG plan and section"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/11.jpg",
+            "caption": "U-MIG plan and section"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/12.jpg",
+            "caption": "HIG section"
+          },
+          {
+            "kind": "image",
+            "url": "projects/housing/13.jpg",
+            "caption": "Basement plan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "resscom",
+      "label": "Project Patra",
+      "url": "models/world/resscom.glb",
+      "position": [
+        -33.97,
+        12.49,
+        -80.75
+      ],
+      "rotation": [
+        -90,
+        0,
+        -90
+      ],
+      "scale": 1,
+      "colors": {
+        "mode": "white",
+        "seed": 12
+      },
+      "detail": {
+        "title": "Project Patra",
+        "subtitle": "Residential-commercial complex · Architectural Design-4, BIT Mesra",
+        "description": "Where the city learns to breathe. PATRA draws from the anatomy of a single leaf — its veins, its layered skin, its ability to filter sunlight while sustaining life within.\n\nThe vein is the vertical green fin wall, the spine and identity of the building. The skin is the curved balconies wrapping the residential floors, filtering wind and sun. The root is the commercial podium anchoring the building to street life. Below, the city pulses through retail; above, residents find quiet refuge; between them, PATRA breathes.\n\nBronze fins modulate harsh sun, zoning rises from street to commerce to sky residence, and the rooftop pool deck crowns the leaf tip.",
+        "items": [
+          {
+            "kind": "image",
+            "url": "projects/resscom/01.jpg",
+            "caption": "Concept and night view"
+          },
+          {
+            "kind": "image",
+            "url": "projects/resscom/02.jpg",
+            "caption": "Floor plans and sections"
+          },
+          {
+            "kind": "image",
+            "url": "projects/resscom/03.jpg",
+            "caption": "Details"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mobius",
+      "label": "Global Museum of Architecture",
+      "url": "models/world/mobius.glb",
+      "position": [
+        31.77,
+        -4.17,
+        -59.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 100,
+      "colors": {
+        "mode": "white",
+        "seed": 15
+      },
+      "detail": {
+        "title": "The Global Museum of Architecture",
+        "subtitle": "Museum · Architectural Design-V, BIT Mesra",
+        "description": "“A continuous loop with no beginning or end — architecture as a metaphor for the infinite pursuit of knowledge.”\n\nThe form follows a Möbius strip. A diagrid skin of triangles carries the shell with no internal bracing; the visitor path flows as one continuous loop, mimicking the strip’s topology; circular floor plates connect by ramps instead of floor-to-floor breaks. Skylights along the twist shift natural light through the day, and LED lighting in the diagrid draws the form after dark.",
+        "items": [
+          {
+            "kind": "image",
+            "url": "projects/mobius/01.jpg",
+            "caption": "Render"
+          },
+          {
+            "kind": "image",
+            "url": "projects/mobius/02.jpg",
+            "caption": "Plan and area analysis"
+          }
+        ]
+      }
+    }
+  ],
+  "stops": [
+    {
+      "piece": "timber",
+      "target": [
+        -50,
+        3,
+        -9
+      ],
+      "position": [
+        14,
+        28,
+        22
+      ]
+    },
+    {
+      "piece": "rings",
+      "target": [
+        22,
+        4,
+        -10
+      ],
+      "position": [
+        -24,
+        24,
+        2
+      ]
+    },
+    {
+      "piece": "microliving",
+      "target": [
+        -32,
+        5,
+        -37
+      ],
+      "position": [
+        17,
+        26,
+        -21
+      ]
+    },
+    {
+      "piece": "mobius",
+      "target": [
+        32,
+        4,
+        -59
+      ],
+      "position": [
+        -46,
+        42,
+        -24
+      ]
+    },
+    {
+      "piece": "resscom",
+      "target": [
+        -17,
+        13,
+        -81
+      ],
+      "position": [
+        52,
+        34,
+        -46
+      ]
+    },
+    {
+      "piece": "housing",
+      "target": [
+        115,
+        18,
+        -255
+      ],
+      "position": [
+        -25,
+        80,
+        -175
+      ]
+    }
+  ]
+}
